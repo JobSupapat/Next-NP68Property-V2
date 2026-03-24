@@ -1,0 +1,33 @@
+import NextAuth from "next-auth";
+import CredentialsProvider from "next-auth/providers/credentials";
+import mongodbConnect from "@/lib/mongodb";
+import User from "@/lib/models/User";
+import bcrypt from "bcryptjs";
+
+const handler = NextAuth({
+    providers: [
+        CredentialsProvider({
+            name: "Credentials",
+            credentials: {
+                username: { label: "Username", type: "text" },
+                password: { label: "Password", type: "password" }
+            },
+            async authorize(credentials) {
+                await mongodbConnect();
+                const user = await User.findOne({ username: credentials.username });
+
+                if (!user) throw new Error("ไม่พบชื่อผู้ใช้งานนี้");
+
+                const isPasswordMatch = await bcrypt.compare(credentials.password, user.password);
+                if (!isPasswordMatch) throw new Error("รหัสผ่านไม่ถูกต้อง");
+
+                return { id: user._id, name: user.username };
+            }
+        })
+    ],
+    session: { strategy: "jwt" },
+    secret: process.env.NEXTAUTH_SECRET,
+    pages: { signIn: "/login" }, // กำหนดหน้า Custom Login
+});
+
+export { handler as GET, handler as POST };

@@ -1,26 +1,79 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* --- 1. การตั้งค่า Theme (Variables) --- */
+@theme {
+  /* เปลี่ยนจากน้ำเงิน เป็นสีเทาเข้ม/ดำ (Modern Charcoal) */
+  --color-primary: #1a1a1a;
+  --color-primary-hover: #333333;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* เปลี่ยนจากทอง เป็นสีส้มอิฐ (SC Asset Inspired) */
+  --color-action: #e36c2f;
+  --color-action-hover: #c45a24;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-status-red: #D90429;
+  --color-status-red-hover: #b80322;
+
+  /* สีตัวอักษรและพื้นหลัง */
+  --color-heading: #1a1a1a;
+  --color-body: #4a4a4a;
+  --color-bg-light: #fdfcfb;
+  --color-border-light: #ebebeb;
+
+  --font-sans: var(--font-prompt), ui-sans-serif, system-ui;
+
+  --animate-slide-in: slide-in 0.3s ease-out;
+
+  @keyframes slide-in {
+    from {
+      transform: translateX(-100%);
+    }
+
+    to {
+      transform: translateX(0);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* --- 2. Base Styles --- */
+@layer base {
+  body {
+    background-color: white;
+    color: var(--color-heading);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-bold {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-menu-item {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    font-size: 0.875rem;
+  }
+}
+
+/* --- 3. Custom CSS --- */
+
+/* จุด Pagination ของ Swiper ปรับเป็นสีส้ม Action */
+.hero-swiper .swiper-pagination-bullet {
+  background-color: white !important;
+  opacity: 0.5 !important;
+  width: 10px;
+  height: 10px;
+  transition: all 0.3s ease;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  background-color: #e36c2f !important;
+  /* เปลี่ยนจากทองเป็นส้มอิฐ */
+  opacity: 1 !important;
+  width: 25px;
+  border-radius: 5px;
 }
