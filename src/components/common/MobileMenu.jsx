@@ -2,8 +2,10 @@
 import Link from 'next/link';
 import { IoMdClose } from 'react-icons/io';
 import { navLinks } from './navData';
+import { FaSignOutAlt, FaPlusCircle, FaUserCircle } from 'react-icons/fa';
+import { signOut } from "next-auth/react";
 
-const MobileMenu = ({ isOpen, onClose }) => {
+const MobileMenu = ({ isOpen, onClose, session }) => {
     if (!isOpen) return null;
 
     return (
@@ -23,6 +25,15 @@ const MobileMenu = ({ isOpen, onClose }) => {
 
                 <div className="flex-1 overflow-y-auto">
                     <ul className="flex flex-col">
+                        {session && (
+                            <div className="bg-gray-50 border-b border-border-light pb-2">
+                                <p className="px-6 py-3 text-[10px] font-bold text-action uppercase tracking-widest">Admin Management</p>
+                                <li><Link href="/admin/add-property" onClick={onClose} className="flex items-center gap-3 px-8 py-3 text-heading text-sm font-medium border-b border-white"><FaPlusCircle className="text-xs" /> Add Property</Link></li>
+                                <li><Link href="/admin/add-portfolio" onClick={onClose} className="flex items-center gap-3 px-8 py-3 text-heading text-sm font-medium border-b border-white"><FaPlusCircle className="text-xs" /> Add Portfolio</Link></li>
+                                <li><Link href="/admin/add-blog" onClick={onClose} className="flex items-center gap-3 px-8 py-3 text-heading text-sm font-medium"><FaPlusCircle className="text-xs" /> Add Blog</Link></li>
+                            </div>
+                        )}
+
                         {navLinks.map((link) => (
                             <li key={link.name} className="border-b border-border-light">
                                 <Link
@@ -35,6 +46,17 @@ const MobileMenu = ({ isOpen, onClose }) => {
                             </li>
                         ))}
                     </ul>
+
+                    {session && (
+                        <div className="p-4 border-t border-border-light mt-auto">
+                            <button
+                                onClick={() => signOut({ callbackUrl: '/' })}
+                                className="w-full flex items-center justify-center gap-2 bg-red-600 text-white py-4 rounded-xl font-bold text-xs tracking-widest active:scale-95 transition-all shadow-lg shadow-red-100"
+                            >
+                                <FaSignOutAlt /> LOGOUT
+                            </button>
+                        </div>
+                    )}
                 </div>
 
                 {/* 📌 Language Selection Hidden for Client Review */}
@@ -51,4 +73,4 @@ const MobileMenu = ({ isOpen, onClose }) => {
     );
 };
 
-export default MobileMenu;
+export default MobileMenu;   

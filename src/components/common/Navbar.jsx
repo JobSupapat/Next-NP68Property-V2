@@ -103,7 +103,7 @@ const Navbar = () => {
                     </div>
                 </div>
             </div>
-            <MobileMenu isOpen={isOpen} onClose={() => setIsOpen(false)} />
+            <MobileMenu isOpen={isOpen} onClose={() => setIsOpen(false)} session={session} />
         </nav>
     );
 };

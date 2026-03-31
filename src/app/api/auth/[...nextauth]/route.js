@@ -14,14 +14,20 @@ const handler = NextAuth({
             },
             async authorize(credentials) {
                 await mongodbConnect();
-                const user = await User.findOne({ username: credentials.username });
+
+                // เพิ่ม .lean() เพื่อให้ได้ข้อมูลแบบ Plain Object
+                const user = await User.findOne({ username: credentials.username }).lean();
 
                 if (!user) throw new Error("ไม่พบชื่อผู้ใช้งานนี้");
 
                 const isPasswordMatch = await bcrypt.compare(credentials.password, user.password);
                 if (!isPasswordMatch) throw new Error("รหัสผ่านไม่ถูกต้อง");
 
-                return { id: user._id, name: user.username };
+                // แปลง _id เป็น String ให้ชัดเจน
+                return {
+                    id: user._id.toString(),
+                    name: user.username
+                };
             }
         })
     ],
