@@ -4,6 +4,7 @@ import Navbar from "@/components/common/Navbar";
 import Footer from '@/components/common/Footer'
 import mongodbConnect from "@/lib/mongodb";
 import { Providers } from "@/components/common/Providers"; // 📌 นำเข้า Providers ที่เราจะสร้าง
+import ContactSticky from "@/components/common/ContactSticky";
 
 // เซ็ตฟอนต์ Prompt
 const prompt = Prompt({
@@ -40,6 +41,10 @@ export default async function RootLayout({ children }) {
             <main>{children}</main>
           </div>
           <Footer />
+
+          {/* ✅ แถบติดต่อแอดมิน Dynamic 100% */}
+          <ContactSticky />
+
         </Providers>
       </body>
     </html>

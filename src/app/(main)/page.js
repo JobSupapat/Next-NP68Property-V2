@@ -17,7 +17,14 @@ export default function Homepage() {
     const fetchProperties = async () => {
       try {
         const response = await fetch('/api/properties')
+
+        // ✅ [Fix] ตรวจสอบ Response ก่อนเรียก .json() เพื่อป้องกัน SyntaxError
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
         const data = await response.json()
+
         if (Array.isArray(data)) {
           // กรองเอาเฉพาะทรัพย์ที่ตั้งค่าเป็น Featured มาแสดงที่หน้าแรก (ถ้ามี)
           // หรือแสดง 6 รายการล่าสุด

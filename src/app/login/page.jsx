@@ -63,7 +63,7 @@ export default function LoginPage() {
                             <input
                                 type="text"
                                 className="w-full p-3.5 bg-gray-50 border border-gray-200 rounded-xl outline-none focus:border-action focus:ring-1 focus:ring-action transition-all text-sm"
-                                placeholder="admin_np68"
+                                placeholder="Username"
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
                                 required

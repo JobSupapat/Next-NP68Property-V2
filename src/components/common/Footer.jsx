@@ -1,11 +1,10 @@
 'use client'
 import React from 'react'
 import Image from 'next/image'
-import { FaLocationDot, FaTiktok } from "react-icons/fa6";
+import { FaLocationDot, FaFacebook, FaWhatsapp, FaWeibo, FaWeixin } from "react-icons/fa6"; // ใช้ FaWeixin สำหรับ WeChat
 import { BiSolidPhoneCall } from "react-icons/bi";
 import { MdOutlineEmail } from "react-icons/md";
-import { SiLine } from "react-icons/si";
-import { FaFacebook } from "react-icons/fa";
+import { SiLine, SiWhatsapp } from "react-icons/si";
 
 export default function FooterPage() {
     return (
@@ -41,7 +40,7 @@ export default function FooterPage() {
                 {/* เบอร์โทร */}
                 <div className='flex gap-3 items-center mt-4 text-body'>
                     <span className="text-action text-lg"><BiSolidPhoneCall /></span>
-                    <span className='text-[16px] font-medium'>0629297915</span>
+                    <span className='text-[16px] font-medium'>0629197915</span>
                 </div>
 
                 {/* อีเมล */}
@@ -51,35 +50,36 @@ export default function FooterPage() {
                 </div>
             </div>
 
-            {/* 3. ส่วน Social Media (เพิ่ม Email, Phone และใส่ Hover แบรนด์) */}
+            {/* 3. ส่วน Social Media (ปรับใหม่ตามสั่ง: Call, Line, Email, WhatsApp, WeChat) */}
             <div className='mt-8 mx-4 text-heading flex-1 lg:mt-0'>
                 <h4 className='text-lg font-bold uppercase tracking-widest mb-6'>Connect With US</h4>
                 <div className='flex flex-wrap gap-4 mt-2'>
 
-                    {/* Line - Hover: Green */}
-                    <a href="https://line.me/ti/p/~@yourlineid" target="_blank" rel="noopener noreferrer" className="transition-all hover:-translate-y-1 group">
-                        <SiLine className='w-11 h-11 p-2.5 rounded-full bg-action text-white shadow-lg shadow-orange-100 group-hover:bg-[#06C755] transition-all' />
-                    </a>
-
-                    {/* Facebook - Hover: Blue */}
-                    <a href="#" target="_blank" rel="noopener noreferrer" className="transition-all hover:-translate-y-1 group">
-                        <FaFacebook className='w-11 h-11 p-2.5 rounded-full bg-action text-white shadow-lg shadow-orange-100 group-hover:bg-[#1877F2] transition-all' />
-                    </a>
-
-                    {/* TikTok - Hover: Black */}
-                    <a href="#" target="_blank" rel="noopener noreferrer" className="transition-all hover:-translate-y-1 group">
-                        <FaTiktok className='w-11 h-11 p-2.5 rounded-full bg-action text-white shadow-lg shadow-orange-100 group-hover:bg-black transition-all' />
-                    </a>
-
-                    {/* ✅ Email - Hover: Burnt Orange (Action) */}
-                    <a href="mailto:nutchareeproperty@gmail.com" className="transition-all hover:-translate-y-1 group">
-                        <MdOutlineEmail className='w-11 h-11 p-2.5 rounded-full bg-action text-white shadow-lg shadow-orange-100 group-hover:bg-[#e36c2f] transition-all' />
-                    </a>
-
-                    {/* ✅ Phone - Hover: Dark Charcoal */}
+                    {/* 1. Call - Hover: Dark Charcoal */}
                     <a href="tel:0629197915" className="transition-all hover:-translate-y-1 group">
-                        <BiSolidPhoneCall className='w-11 h-11 p-2.5 rounded-full bg-action text-white shadow-lg shadow-orange-100 group-hover:bg-[#1a1a1a] transition-all' />
+                        <BiSolidPhoneCall className='w-11 h-11 p-2.5 rounded-full bg-action text-white shadow-lg shadow-orange-100 group-hover:bg-[#1a1a1a] transition-all' title="Call Us" />
                     </a>
+
+                    {/* 2. Line - Hover: Green */}
+                    <a href="https://lin.ee/tXdZObI" target="_blank" rel="noopener noreferrer" className="transition-all hover:-translate-y-1 group">
+                        <SiLine className='w-11 h-11 p-2.5 rounded-full bg-action text-white shadow-lg shadow-orange-100 group-hover:bg-[#06C755] transition-all' title="Line" />
+                    </a>
+
+                    {/* 3. Email - Hover: Burnt Orange (Action) */}
+                    <a href="mailto:nutchareeproperty@gmail.com" className="transition-all hover:-translate-y-1 group">
+                        <MdOutlineEmail className='w-11 h-11 p-2.5 rounded-full bg-action text-white shadow-lg shadow-orange-100 group-hover:bg-[#e36c2f] transition-all' title="Email" />
+                    </a>
+
+                    {/* 4. WhatsApp - Hover: WhatsApp Green */}
+                    <a href="https://wa.me/message/NPL2N2PQLC5BJ1" target="_blank" rel="noopener noreferrer" className="transition-all hover:-translate-y-1 group">
+                        <FaWhatsapp className='w-11 h-11 p-2.5 rounded-full bg-action text-white shadow-lg shadow-orange-100 group-hover:bg-[#25D366] transition-all' title="WhatsApp" />
+                    </a>
+
+                    {/* 5. WeChat - Hover: WeChat Green */}
+                    {/* หมายเหตุ: WeChat ปกติเป็น ID แนะนำให้ใส่ Title หรือใช้วิธี Copy ID เมื่อคลิก แต่ในที่นี้เน้น UI ตามสั่ง */}
+                    <div className="transition-all hover:-translate-y-1 group cursor-pointer relative">
+                        <FaWeixin className='w-11 h-11 p-2.5 rounded-full bg-action text-white shadow-lg shadow-orange-100 group-hover:bg-[#09B83E] transition-all' title="WeChat ID: nutchareeproperty" />
+                    </div>
 
                 </div>
             </div>

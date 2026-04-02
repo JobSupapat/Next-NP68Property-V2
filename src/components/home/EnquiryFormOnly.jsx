@@ -1,5 +1,6 @@
 'use client'
 import React, { useState } from 'react'
+import Swal from 'sweetalert2' // ✅ นำเข้า SweetAlert2
 
 // Helper สำหรับจัดการตัวเลข
 const formatNumber = (val) => {
@@ -74,14 +75,33 @@ const EnquiryFormOnly = () => {
             });
 
             if (res.ok) {
-                alert("ส่งข้อมูลเรียบร้อยแล้ว! เราจะติดต่อกลับโดยเร็วที่สุด");
+                // ✅ เปลี่ยนจาก alert() เป็น Swal.fire (Mobile First Design)
+                Swal.fire({
+                    title: 'ส่งข้อมูลสำเร็จ!',
+                    text: 'เราได้รับข้อมูลของคุณแล้ว และจะติดต่อกลับโดยเร็วที่สุดครับ',
+                    icon: 'success',
+                    confirmButtonColor: '#e36c2f', // สี Action ส้มอิฐ
+                    confirmButtonText: 'ตกลง',
+                    customClass: {
+                        popup: 'rounded-[2rem]', // มนพิเศษสไตล์ NP68
+                        title: 'font-prompt text-heading',
+                        htmlContainer: 'font-prompt text-body'
+                    }
+                });
+
                 setFormData({ propertyType: '', saleOrRent: '', location: '', budget: '', name: '', phone: '', email: '' });
             } else {
                 throw new Error('Failed to send enquiry');
             }
         } catch (error) {
             console.error(error);
-            alert("เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง");
+            // ✅ แจ้งเตือนกรณี Error
+            Swal.fire({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'ขออภัยครับ ไม่สามารถส่งข้อมูลได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง',
+                icon: 'error',
+                confirmButtonColor: '#1a1a1a', // สี Primary Charcoal
+            });
         } finally {
             setLoading(false);
         }

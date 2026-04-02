@@ -18,15 +18,15 @@ export default function LocationSection() {
                     // 1. เรียงข้อมูลล่าสุดขึ้นก่อน
                     const sorted = [...data].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
-                    // 2. Map โซน
+                    // 2. Map โซน (ใช้ Uppercase เป็น Key เพื่อจัดกลุ่มให้แม่นยำ)
                     const zonesMap = new Map();
                     sorted.forEach(item => {
                         const rawZone = item.zone ? item.zone.trim() : "Unknown";
-                        const zoneKey = rawZone.toUpperCase();
+                        const zoneKey = rawZone.toUpperCase(); // ✅ ใช้ตัวพิมพ์ใหญ่ในการรวมกลุ่ม
 
                         if (!zonesMap.has(zoneKey)) {
                             zonesMap.set(zoneKey, {
-                                name: rawZone,
+                                name: rawZone, // เก็บค่าดั้งเดิมไว้แสดงผล หรือใช้ Uppercase ตามต้องการ
                                 image: item.images?.[0] || null,
                                 count: 1
                             });

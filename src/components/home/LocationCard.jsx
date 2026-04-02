@@ -6,7 +6,7 @@ import Link from 'next/link'
 export default function LocationCard({ zone }) {
     return (
         <Link
-            href={`/properties?zone=${encodeURIComponent(zone.name)}`}
+            href={`/search-result?zone=${encodeURIComponent(zone.name)}`}
             /* ค่อยๆ ปรับความโค้งมนเป็น rounded-[32px] ตามสไตล์ใหม่ และ shadow จางๆ */
             className="relative group block overflow-hidden rounded-[32px] shadow-sm aspect-[4/5] md:aspect-[4/3] bg-bg-light border border-border-light transition-all duration-500 hover:shadow-xl hover:shadow-orange-50/50"
         >
@@ -25,7 +25,7 @@ export default function LocationCard({ zone }) {
             {/* ✅ ส่วนบน: ชื่อ Zone (ลบ Chiang Mai Badge ออกแล้ว) */}
             <div className="absolute top-4 left-4 right-8">
                 {/* เหลือแค่ชื่อโซน ขนาดใหญ่และชัดเจน */}
-                <h3 className="text-white text-lg md:text-xl font-bold drop-shadow-md tracking-tight">
+                <h3 className="text-white text-lg md:text-xl font-bold drop-shadow-md tracking-tight uppercase">
                     {zone.name} Zone
                 </h3>
             </div>

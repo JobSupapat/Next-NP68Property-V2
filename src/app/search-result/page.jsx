@@ -12,7 +12,7 @@ function SearchResultContent() {
     // 1. ดึงค่าจาก URL
     const status = searchParams.get('status');
     const type = searchParams.get('type');
-    const zone = searchParams.get('zone');
+    const zone = searchParams.get('zone'); // ✅ รับค่า zone จากพารามิเตอร์
     const beds = searchParams.get('beds');
     const priceRange = searchParams.get('price');
 
@@ -37,8 +37,13 @@ function SearchResultContent() {
                         // กรอง Type (House, Condo, Land)
                         const matchType = !type || type === 'Property Type' || item.type === type;
 
-                        // กรอง Zone (ตรงตัว)
-                        const matchZone = !zone || zone === 'All Zones' || item.zone === zone;
+                        // ✅ กรอง Zone (Case-Insensitive Match ตามกฎของ Director)
+                        let matchZone = true;
+                        if (zone && zone !== 'All Zones') {
+                            const dbZone = item.zone ? item.zone.trim().toUpperCase() : "";
+                            const urlZone = zone.trim().toUpperCase();
+                            matchZone = dbZone === urlZone;
+                        }
 
                         // กรอง Bedrooms (1, 2, 3, 4, 4+)
                         let matchBeds = true;
@@ -58,7 +63,7 @@ function SearchResultContent() {
                                 case 'under-500k': matchPrice = price < 500000; break;
                                 case '500k-1m': matchPrice = price >= 500000 && price <= 1000000; break;
                                 case '1m-2m': matchPrice = price > 1000000 && price <= 2000000; break;
-                                case '2m-3m': matchPrice = price > 2000000 && price <= 3000000; break; // เพิ่มช่วงตามสเปก
+                                case '2m-3m': matchPrice = price > 2000000 && price <= 3000000; break;
                                 case '3m-4m': matchPrice = price > 3000000 && price <= 4000000; break;
                                 case '4m-5m': matchPrice = price > 4000000 && price <= 5000000; break;
                                 case 'over-5m': matchPrice = price > 5000000; break;
@@ -78,7 +83,7 @@ function SearchResultContent() {
             }
         };
         fetchAndFilter();
-    }, [searchParams]);
+    }, [searchParams, zone]); // ✅ เพิ่ม zone ใน dependency
 
     return (
         <main className="bg-white min-h-screen font-prompt">
@@ -92,7 +97,7 @@ function SearchResultContent() {
                     <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
                         <div>
                             <h1 className="text-2xl md:text-3xl font-bold text-[#001b47] uppercase tracking-wider">
-                                Search Results
+                                {zone && zone !== 'All Zones' ? `Zone: ${zone}` : "Search Results"}
                             </h1>
                             <p className="text-gray-500 text-sm mt-1">
                                 พบรายการที่ตรงกับการค้นหาของคุณ <span className="font-bold text-action">{properties.length}</span> รายการ

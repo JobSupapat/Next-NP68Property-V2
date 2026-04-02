@@ -6,9 +6,30 @@ export async function GET() {
     try {
         await mongodbConnect();
         const properties = await Property.find({}).sort({ createdAt: -1 });
-        return NextResponse.json(properties);
+
+        // ✅ ป้องกันข้อมูลเก่าพัง: ตรวจสอบและเติมโครงสร้าง privateNote และฟิลด์ใหม่ก่อนส่งไป Frontend
+        const sanitizedProperties = properties.map(doc => {
+            const item = doc.toObject();
+            if (!item.privateNote) {
+                item.privateNote = {
+                    ownerName: "",
+                    ownerPhone: "",
+                    appointments: []
+                };
+            } else {
+                // ตรวจสอบ appointments ข้างใน
+                item.privateNote.appointments = item.privateNote.appointments.map(appt => ({
+                    ...appt,
+                    customerPhone: appt.customerPhone || "" // ✅ กันเหนียวสำหรับข้อมูลก่อนหน้า
+                }));
+            }
+            return item;
+        });
+
+        return NextResponse.json(sanitizedProperties);
     } catch (error) {
-        return NextResponse.json({ error: "Failed" }, { status: 500 });
+        console.error("GET ALL ERROR:", error);
+        return NextResponse.json({ error: error.message }, { status: 500 });
     }
 }
 
@@ -17,12 +38,9 @@ export async function POST(request) {
         await mongodbConnect();
         const body = await request.json();
 
-        console.log("--- BINDING DATA TO MODEL ---");
-
-        // 📌 สร้าง Object ใหม่ และเพิ่ม description เข้าไปเพื่อให้ตรงตาม Schema
         const propertyData = {
             title: body.title,
-            description: body.description, // ✅ เพิ่มฟิลด์นี้เพื่อให้บันทึกข้อมูลลง MongoDB ได้
+            description: body.description,
             price: Number(body.price),
             zone: body.zone ? body.zone.trim().toUpperCase() : "OTHERS",
             location: body.location,
@@ -34,17 +52,18 @@ export async function POST(request) {
             sqm: Number(body.sqm),
             images: body.images || [],
             isFeatured: body.isFeatured || false,
-            isPetFriendly: body.isPetFriendly || false
+            isPetFriendly: body.isPetFriendly || false,
+            // ✅ แมปข้อมูล Private Note และ Appointments ครบทุกฟิลด์
+            privateNote: {
+                ownerName: body.privateNote?.ownerName || "",
+                ownerPhone: body.privateNote?.ownerPhone || "",
+                appointments: body.privateNote?.appointments || []
+            }
         };
 
         const newProperty = await Property.create(propertyData);
-
-        return NextResponse.json({
-            message: "Success!",
-            data: newProperty
-        }, { status: 201 });
+        return NextResponse.json({ message: "Success!", data: newProperty }, { status: 201 });
     } catch (error) {
-        console.error("API ERROR:", error);
         return NextResponse.json({ error: error.message }, { status: 500 });
     }
 }

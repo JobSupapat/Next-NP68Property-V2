@@ -21,8 +21,20 @@ export async function GET(request, { params }) {
         await mongodbConnect();
         const { id } = await params;
         const property = await Property.findById(id);
+
         if (!property) return NextResponse.json({ message: "Not Found" }, { status: 404 });
-        return NextResponse.json(property);
+
+        // ✅ [Sanitization] ป้องกันข้อมูลเก่าพัง: เติมโครงสร้าง privateNote ถ้าไม่มีใน DB
+        const data = property.toObject();
+        if (!data.privateNote) {
+            data.privateNote = {
+                ownerName: "",
+                ownerPhone: "",
+                appointments: []
+            };
+        }
+
+        return NextResponse.json(data);
     } catch (error) {
         return NextResponse.json({ error: error.message }, { status: 500 });
     }
@@ -32,8 +44,21 @@ export async function PUT(request, { params }) {
     try {
         await mongodbConnect();
         const { id } = await params;
-        const data = await request.json();
-        const updated = await Property.findByIdAndUpdate(id, data, { new: true });
+        const body = await request.json();
+
+        // ✅ บังคับโครงสร้าง privateNote ให้ถูกต้องตอน Save หรือ Update
+        const updatedData = {
+            ...body,
+            privateNote: {
+                ownerName: body.privateNote?.ownerName || "",
+                ownerPhone: body.privateNote?.ownerPhone || "",
+                appointments: Array.isArray(body.privateNote?.appointments)
+                    ? body.privateNote.appointments
+                    : []
+            }
+        };
+
+        const updated = await Property.findByIdAndUpdate(id, updatedData, { new: true });
         return NextResponse.json(updated);
     } catch (error) {
         return NextResponse.json({ error: error.message }, { status: 500 });
@@ -67,4 +92,3 @@ export async function DELETE(request, { params }) {
         return NextResponse.json({ error: error.message }, { status: 500 });
     }
 }
-

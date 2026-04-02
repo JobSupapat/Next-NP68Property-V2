@@ -23,7 +23,7 @@ export async function POST(request) {
             ).end(buffer);
         });
 
-        return NextResponse.json({ success: true, url: uploadResponse.secure_url });
+        return NextResponse.json({ success: true, url: uploadResponse.secure_url, public_id: uploadResponse.public_id });
 
     } catch (error) {
         return NextResponse.json({ error: error.message }, { status: 500 });

@@ -52,7 +52,7 @@ const SearchBar = () => {
                         <button
                             key={s}
                             onClick={() => setFilter({ ...filter, status: s })}
-                            className={`px-6 py-2.5 text-sm font-bold transition-all uppercase tracking-wider ${filter.status === s ? 'bg-action text-ิสฟแา' : 'bg-primary text-white hover:bg-primary/90'}`}
+                            className={`px-6 py-2.5 text-sm font-bold transition-all uppercase tracking-wider cursor-pointer ${filter.status === s ? 'bg-action text-white' : 'bg-primary text-white hover:bg-primary-hover'}`}
                         >
                             {s === 'all' ? 'All Status' : `For ${s}`}
                         </button>
@@ -60,13 +60,13 @@ const SearchBar = () => {
                 </div>
 
                 {/* 2. Main Search Area - ปรับเหลือ 5 คอลัมน์เพราะเอา ID ออก */}
-                <div className="bg-white p-4 shadow-[0_10px_30px_rgba(0,0,0,0.15)] border border-gray-200">
+                <div className="bg-white p-4 shadow-[0_15px_40px_rgba(0,0,0,0.12)] border border-border-light rounded-b-xl min-[1201px]:rounded-tr-xl">
                     <div className="grid grid-cols-1 min-[1201px]:grid-cols-5 gap-2 min-[1201px]:gap-0">
 
                         {/* 1. Property Type */}
                         <div className="relative min-[1201px]:border-r border-gray-200">
                             <select
-                                className="w-full h-full border border-gray-200 min-[1201px]:border-0 py-4 px-3 text-[13px] text-gray-600 appearance-none focus:outline-none bg-white cursor-pointer"
+                                className="w-full h-full border border-gray-200 min-[1201px]:border-0 py-4 px-3 text-[13px] text-gray-600 appearance-none focus:outline-none bg-white cursor-pointer hover:bg-gray-50 transition-colors"
                                 value={filter.type}
                                 onChange={(e) => setFilter({ ...filter, type: e.target.value })}
                             >
@@ -78,10 +78,10 @@ const SearchBar = () => {
                             <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-[8px] text-gray-400">▼</div>
                         </div>
 
-                        {/* 2. Zone (แทนที่ All Cities) */}
+                        {/* 2. Zone */}
                         <div className="relative min-[1201px]:border-r border-gray-200">
                             <select
-                                className="w-full h-full border border-gray-200 min-[1201px]:border-0 py-4 px-3 text-[13px] text-gray-600 appearance-none focus:outline-none bg-white cursor-pointer"
+                                className="w-full h-full border border-gray-200 min-[1201px]:border-0 py-4 px-3 text-[13px] text-gray-600 appearance-none focus:outline-none bg-white cursor-pointer hover:bg-gray-50 transition-colors"
                                 value={filter.zone}
                                 onChange={(e) => setFilter({ ...filter, zone: e.target.value })}
                             >
@@ -96,7 +96,7 @@ const SearchBar = () => {
                         {/* 3. Bedrooms (1, 2, 3, 4, 4+) */}
                         <div className="relative min-[1201px]:border-r border-gray-200">
                             <select
-                                className="w-full h-full border border-gray-200 min-[1201px]:border-0 py-4 px-3 text-[13px] text-gray-600 appearance-none focus:outline-none bg-white cursor-pointer"
+                                className="w-full h-full border border-gray-200 min-[1201px]:border-0 py-4 px-3 text-[13px] text-gray-600 appearance-none focus:outline-none bg-white cursor-pointer hover:bg-gray-50 transition-colors"
                                 value={filter.beds}
                                 onChange={(e) => setFilter({ ...filter, beds: e.target.value })}
                             >
@@ -113,7 +113,7 @@ const SearchBar = () => {
                         {/* 4. Price Range */}
                         <div className="relative">
                             <select
-                                className="w-full h-full border border-gray-200 min-[1201px]:border-0 py-4 px-3 text-[13px] text-gray-600 appearance-none focus:outline-none bg-white cursor-pointer"
+                                className="w-full h-full border border-gray-200 min-[1201px]:border-0 py-4 px-3 text-[13px] text-gray-600 appearance-none focus:outline-none bg-white cursor-pointer hover:bg-gray-50 transition-colors"
                                 value={filter.priceRange}
                                 onChange={(e) => setFilter({ ...filter, priceRange: e.target.value })}
                             >
@@ -133,9 +133,9 @@ const SearchBar = () => {
                         <div className="min-[1201px]:pl-4">
                             <button
                                 onClick={handleSearch}
-                                className="w-full h-full bg-primary hover:bg-black text-white font-bold py-4 px-4 flex items-center justify-center transition-all"
+                                className="w-full h-full bg-primary hover:bg-action text-white font-bold py-4 px-4 flex items-center justify-center transition-all duration-300 cursor-pointer active:scale-[0.98] shadow-md hover:shadow-lg"
                             >
-                                <span className="text-sm tracking-widest uppercase">Search</span>
+                                <span className="text-sm tracking-[0.2em] uppercase">Search</span>
                             </button>
                         </div>
 
